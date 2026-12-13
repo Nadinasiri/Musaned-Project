@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>مساند – منصة توصيل ذوي الاحتياجات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+  <header>
+    <div class="logo" onclick="go('home')">
+      <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 43C10 33 4 25 4 17a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 8-6 16-20 26z" fill="none"
+          stroke="currentColor" stroke-width="3" />
+        <circle cx="25" cy="15" r="3" fill="currentColor" />
+        <path d="M25 19v8h7l3 6M25 27a6 6 0 1 0 5 8" fill="none" stroke="currentColor" stroke-width="3"
+          stroke-linecap="round" />
+      </svg>
+      <span>مساند<small>معك في كل طريق</small></span>
+    </div>
+    <nav>
+      <button data-v="home" class="on">الرئيسية</button>
+      <button data-v="user">واجهة المستخدم</button>
+      <button data-v="vol">واجهة المتطوع</button>
+      <button data-v="about">عن مساند</button>
+      <button id="theme" title="الوضع الليلي">🌙</button>
+    </nav>
+  </header>
+  <main>
+    <section class="view on" id="home">
+      <div class="hero">
+        <h1>مساند… لأن توصيلهم مسؤوليتنا</h1>
+        <p>منصة متكاملة لتوصيل ذوي الاحتياجات الخاصة وكبار السن، بأمان وراحة، إلى أي مكان يحتاجونه.</p>
+        <button class="btn" onclick="go('user')">احجز رحلتك الآن</button>
+        <button class="btn o" onclick="go('vol')">انضم كمتطوع</button>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="ic">🚐</div>
+          <h3>مركبات مهيأة</h3>
+          <p>سيارات كبيرة مجهزة بكرسي متحرك وسرير ومنحدر صعود.</p>
+        </div>
+        <div class="card">
+          <div class="ic">🧑‍⚕️</div>
+          <h3>موظفون مدربون</h3>
+          <p>طاقم مدرب على التعامل مع ذوي الإعاقة وكبار السن.</p>
+        </div>
+        <div class="card">
+          <div class="ic">🕒</div>
+          <h3>متاح على مدار الساعة</h3>
+          <p>حجز عبر الموقع أو الاتصال الهاتفي في أي وقت.</p>
+        </div>
+        <div class="card">
+          <div class="ic">🤝</div>
+          <h3>خدمة التطوع</h3>
+          <p>للراغبين في المساهمة وتقديم المساعدة بتوصيل الطلبات.</p>
+        </div>
+      </div>
+      <h2>خدماتنا</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="ic">🚗</div>
+          <h3>سيارات صغيرة</h3>
+          <p>لمن لا يملكون مرافقاً، والموظف مسؤول عنهم من البداية حتى العودة للمنزل.</p>
+        </div>
+        <div class="card">
+          <div class="ic">🚐</div>
+          <h3>سيارات مخصصة</h3>
+          <p>كرسي متحرك، عكاز، سرير بسيط، مع إمكانية وجود مرافق أو أكثر.</p>
+        </div>
+        <div class="card">
+          <div class="ic">📍</div>
+          <h3>توصيل شامل</h3>
+          <p>مستشفيات، رحلات، بنوك، مواعيد، أو حتى السفر.</p>
+        </div>
+        <div class="card">
+          <div class="ic">📞</div>
+          <h3>تواصل سهل</h3>
+          <p>تواصل مباشر مع المتطوعين عبر الاتصال الهاتفي لإدارة الطلبات.</p>
+        </div>
+      </div>
+      <div class="stats" style="margin-top:20px">
+        <div class="stat"><b>+1000</b>مستفيد</div>
+        <div class="stat"><b>+500</b>متطوع</div>
+        <div class="stat"><b>24/7</b>خدمة مستمرة</div>
+      </div>
+    </section>
+
+    <section class="view" id="user">
+      <h2 style="margin-top:0">أهلاً بك 👋 احجز رحلتك</h2>
+      <div class="two">
+        <div class="card">
+          <h3>طلب توصيل جديد</h3>
+          <label>نوع المركبة</label>
+          <select id="u-car">
+            <option>سيارة صغيرة (بدون مرافق)</option>
+            <option>سيارة كبيرة مجهزة (كرسي متحرك)</option>
+            <option>سيارة مجهزة بسرير</option>
+          </select>
+          <label>الغرض من الرحلة</label>
+          <select id="u-type">
+            <option>موعد في المستشفى</option>
+            <option>معاملات بنكية</option>
+            <option>زيارة</option>
+            <option>رحلة ترفيهية</option>
+            <option>سفر</option>
+          </select>
+          <label>من</label><input id="u-from" placeholder="موقع الانطلاق">
+          <label>إلى</label><input id="u-to" placeholder="الوجهة">
+          <label>التاريخ والوقت</label><input id="u-dt" type="datetime-local">
+          <label>ملاحظات</label><textarea id="u-note" rows="2" placeholder="مثال: أحتاج مساعدة في النزول"></textarea>
+          <div class="chk"><input type="checkbox" id="u-urg"><label style="margin:0">طلب عاجل</label></div>
+          <p style="margin-top:14px"><button class="btn" id="u-send">إرسال الطلب</button> <a class="btn o"
+              href="tel:19000" style="text-decoration:none;display:inline-block">📞 اتصال مباشر</a></p>
+        </div>
+        <div class="card">
+          <h3>رحلاتي</h3>
+          <div id="u-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="vol">
+      <h2 style="margin-top:0">مرحباً بك في منصة المتطوعين 💚</h2>
+      <div class="stats">
+        <div class="stat"><b id="s-done">0</b>طلبات قبلتها</div>
+        <div class="stat"><b id="s-open">0</b>طلبات متاحة</div>
+        <div class="stat"><b>4.8</b>متوسط التقييم</div>
+      </div>
+      <div class="two">
+        <div class="card">
+          <h3>الطلبات المتاحة لك</h3>
+          <div id="v-open"></div>
+        </div>
+        <div class="card">
+          <h3>طلباتي</h3>
+          <div id="v-mine"></div>
+          <h3 style="margin-top:18px">كيف تتم الخدمة؟</h3>
+          <div class="steps">
+            <div>تتلقى طلباً مناسباً</div>
+            <div>تتواصل مع المستفيد</div>
+            <div>تحدد الموقع والوقت</div>
+            <div>تصل وتقدم المساعدة</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="about">
+      <div class="card">
+        <h3>ما هو مساند؟</h3>
+        <p>منصة إلكترونية وتطبيق يربط ذوي الاحتياجات وكبار السن بالمركبات المجهزة والموظفين والمتطوعين المؤهلين،
+          لتوصيلهم إلى أي وجهة يحتاجونها بأمان وراحة.</p>
+      </div>
+      <h2>رحلة المستخدم</h2>
+      <div class="steps">
+        <div>يتصل أو يدخل الموقع</div>
+        <div>يحدد احتياجه والوجهة والموعد</div>
+        <div>يختار نوع المركبة</div>
+        <div>يتم تأكيد الطلب</div>
+        <div>يصل الموظف أو المتطوع</div>
+        <div>تتم الرحلة بأمان</div>
+        <div>العودة إلى المنزل</div>
+      </div>
+      <h2>ما يميز مساند</h2>
+      <div class="grid">
+        <div class="card">
+          <p>✔ التحقق من المتطوعين</p>
+        </div>
+        <div class="card">
+          <p>✔ تدريب الموظفين والمتطوعين</p>
+        </div>
+        <div class="card">
+          <p>✔ بيانات المستفيدين محفوظة وآمنة</p>
+        </div>
+        <div class="card">
+          <p>✔ التواصل مع شخص موثوق</p>
+        </div>
+        <div class="card">
+          <p>✔ تقييم الرحلة بعد انتهائها</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>مساند… معاً نحو مجتمع أكثر شمولاً 💚</footer>
+  <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
